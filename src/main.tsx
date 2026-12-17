@@ -5,14 +5,12 @@ import { RouterProvider } from 'react-router/dom'
 import './index.css'
 import Layout from './components/Layout.tsx'
 import Home from './pages/Home.tsx'
-import About from './pages/About.tsx'
 
 const router = createBrowserRouter([
   {
     Component: Layout,
     children: [
       { index: true, Component: Home },
-      { path: 'about', Component: About },
     ],
   },
 ])
