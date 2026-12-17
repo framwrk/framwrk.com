@@ -17,7 +17,7 @@ const EXCLUDED_REPOS = ["framwrk.com"]
 
 // Card details GitHub doesn't track, keyed by repo name.
 const PLATFORM_OVERRIDES: Record<string, string> = {
-  pallet: "macOS",
+  crane: "macOS",
   tret: "macOS",
 }
 

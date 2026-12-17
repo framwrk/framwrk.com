@@ -11,6 +11,6 @@ export type Project = {
 }
 
 export const projects: Project[] = [
-  {"name":"Pallet","description":"SSH/SFTP macOS Application","repoUrl":"https://github.com/framwrk/pallet","meta":"macOS · Apache-2.0"},
+  {"name":"Crane","description":"A free and open-source dual-pane file manager and transfer tool.","repoUrl":"https://github.com/framwrk/crane","meta":"macOS · Apache-2.0"},
   {"name":"Tret","description":"A CLI tool that installs other CLI tools","repoUrl":"https://github.com/framwrk/tret","homepage":"https://tret.framwrk.com/","meta":"macOS · Apache-2.0"},
 ]
