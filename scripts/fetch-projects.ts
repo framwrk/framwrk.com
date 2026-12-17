@@ -1,5 +1,5 @@
 // Regenerates src/data/projects.generated.ts from the public repos of the
-// framwrk GitHub org.
+// framwrk GitHub org, plus the products in PRIVATE_PROJECTS.
 //
 // - Runs automatically before `bun run build` (see the "prebuild" script).
 // - Run manually with `bun run projects`.
@@ -21,21 +21,41 @@ const PLATFORM_OVERRIDES: Record<string, string> = {
   tret: "macOS",
 }
 
+// Card copy to use instead of the repo's GitHub description, keyed by repo name.
+const DESCRIPTION_OVERRIDES: Record<string, string> = {
+  tret: "A command-line tool that installs other command-line tools.",
+}
+
 type ApiRepo = {
   name: string
   description: string | null
   html_url: string
   homepage: string | null
-  license: { spdx_id: string | null } | null
 }
 
 type Project = {
   name: string
   description: string
-  repoUrl: string
+  repoUrl?: string
   homepage?: string
   meta?: string
 }
+
+// Products whose repos are private. The unauthenticated API can't see them, and
+// their cards don't link to GitHub.
+const PRIVATE_PROJECTS: Project[] = [
+  {
+    name: "Dot",
+    description: "A simple, native-feeling interface for logging Apple Health data.",
+    meta: "iOS",
+  },
+  {
+    name: "Nest",
+    description: "A powerful home management application.",
+    homepage: "https://nest.framwrk.com/",
+    meta: "Web",
+  },
+]
 
 async function readIfExists(path: string): Promise<string | null> {
   try {
@@ -88,16 +108,12 @@ function toProject(repo: ApiRepo): Project {
     }
   }
 
-  const meta = [PLATFORM_OVERRIDES[repo.name], repo.license?.spdx_id]
-    .filter(Boolean)
-    .join(" · ")
-
   return {
     name: displayName(repo.name),
-    description: repo.description ?? "",
+    description: DESCRIPTION_OVERRIDES[repo.name] ?? repo.description ?? "",
     repoUrl: repo.html_url,
     homepage: website,
-    meta: meta || undefined,
+    meta: PLATFORM_OVERRIDES[repo.name],
   }
 }
 
@@ -110,7 +126,7 @@ function renderFile(projects: Project[]): string {
 export type Project = {
   name: string
   description: string
-  repoUrl: string
+  repoUrl?: string
   homepage?: string
   meta?: string
 }
@@ -135,13 +151,13 @@ try {
   process.exit(0)
 }
 
-const projects = repos
-  .filter((repo) => !EXCLUDED_REPOS.includes(repo.name))
-  .sort((a, b) => a.name.localeCompare(b.name))
-  .map(toProject)
+const projects = [
+  ...repos.filter((repo) => !EXCLUDED_REPOS.includes(repo.name)).map(toProject),
+  ...PRIVATE_PROJECTS,
+].sort((a, b) => a.name.localeCompare(b.name))
 
 if (projects.length === 0) {
-  console.error(`No projects found: all public repos in ${ORG} are excluded by EXCLUDED_REPOS.`)
+  console.error(`No projects found: no public repos in ${ORG} pass EXCLUDED_REPOS, and PRIVATE_PROJECTS is empty.`)
   process.exit(1)
 }
 

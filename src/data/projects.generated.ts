@@ -5,12 +5,14 @@
 export type Project = {
   name: string
   description: string
-  repoUrl: string
+  repoUrl?: string
   homepage?: string
   meta?: string
 }
 
 export const projects: Project[] = [
-  {"name":"Crane","description":"A free and open-source dual-pane file manager and transfer tool.","repoUrl":"https://github.com/framwrk/crane","meta":"macOS · Apache-2.0"},
-  {"name":"Tret","description":"A CLI tool that installs other CLI tools","repoUrl":"https://github.com/framwrk/tret","homepage":"https://tret.framwrk.com/","meta":"macOS · Apache-2.0"},
+  {"name":"Crane","description":"A free and open-source dual-pane file manager and transfer tool.","repoUrl":"https://github.com/framwrk/crane","meta":"macOS"},
+  {"name":"Dot","description":"A simple, native-feeling interface for logging Apple Health data.","meta":"iOS"},
+  {"name":"Nest","description":"A powerful home management application.","homepage":"https://nest.framwrk.com/","meta":"Web"},
+  {"name":"Tret","description":"A command-line tool that installs other command-line tools.","repoUrl":"https://github.com/framwrk/tret","homepage":"https://tret.framwrk.com/","meta":"macOS"},
 ]
