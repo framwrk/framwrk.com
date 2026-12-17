@@ -9,16 +9,16 @@ export default function About() {
         <P className="mt-4">
           Framwrk is a software company that builds free, open-source tools
           for people who work on the command line and care about their
-          machines. Our projects are small and opinionated: they do one job
-          well, get out of the way, and never phone home.
+          machines. Our projects are small and opinionated. Each one does a
+          single job without getting in your way or phoning home.
         </P>
       </Section>
 
       <Section>
         <H2>Our mission</H2>
         <P className="mt-4">
-          Make focused, honest software that respects its users: no
-          telemetry, no lock-in, no bloat.
+          We build focused, honest software that respects the people who use
+          it, without telemetry, lock-in, or bloat.
         </P>
       </Section>
 
@@ -26,16 +26,15 @@ export default function About() {
         <H2>Our values</H2>
         <Ul className="mt-4">
           <li>
-            <strong>Ship small.</strong> Small changes, verified, beat big
-            bets that break.
+            Small, verified changes hold up better than big bets that break.
           </li>
           <li>
-            <strong>Own the defaults.</strong> Sensible defaults, easy
-            overrides, no magic.
+            We choose sensible defaults that are easy to override and avoid
+            hidden behavior.
           </li>
           <li>
-            <strong>Open source is the default.</strong> Every project we
-            release, you can read, audit, and build yourself.
+            Every project we release is open source, so you can read and audit
+            the code or build it yourself.
           </li>
         </Ul>
       </Section>

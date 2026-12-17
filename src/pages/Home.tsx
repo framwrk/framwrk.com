@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { H1, H2, Lead, Muted, P } from "@/components/typography"
+import { H1, H2, Lead, Muted } from "@/components/typography"
 import { Section } from "@/components/site"
 import { projects } from "@/data/projects.generated"
 
@@ -47,11 +47,10 @@ export default function Home() {
 
       <Section>
         <H2>What we believe</H2>
-        <P className="mt-4">Three principles behind everything we build.</P>
         <ul className="mt-4 list-disc space-y-2 pl-5">
-          <li>Software should respect you: no telemetry, no lock-in.</li>
-          <li>Open source is the default, not a feature.</li>
-          <li>Small tools, done well, beat bloated suites.</li>
+          <li>Our tools do not collect telemetry or lock you in.</li>
+          <li>Every project we release is open source by default.</li>
+          <li>We prefer small, single-purpose tools over bloated suites.</li>
         </ul>
       </Section>
     </>
